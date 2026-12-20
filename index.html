@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-Navigator 2026 — профориентация в IT для старшеклассников</title>
+<meta name="description" content="Тест на предрасположенность к IT, дорожная карта поступления в колледж и вуз, помощник по школьной программе для будущего ML-инженера.">
+<style>
+:root{--ink:#12203a;--paper:#f3f6fa;--panel:#fff;--line:#d5dde8;--blue:#2850e8;--blue-soft:#e4eafd;--mint:#16805f;--amber:#f2a900;--muted:#53607a}
+@media (prefers-color-scheme:dark){:root{--ink:#e8eefb;--paper:#0f1626;--panel:#172036;--line:#2a3652;--blue:#7b98ff;--blue-soft:#1f2c52;--mint:#4fd1a1;--amber:#f5b82e;--muted:#9aa8c4}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(2.2rem,6vw,3.8rem)}
+h2{font-size:clamp(1.6rem,4vw,2.3rem)}
+h3{font-size:1.2rem}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-height:56px}
+nav b{font-family:Georgia,serif;margin-right:auto;font-size:1.1rem}
+nav a{text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:8px;font-size:.95rem}
+nav a:hover{background:var(--blue-soft)}
+.hero{padding:48px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:32px;align-items:center}
+.hero p{font-size:1.15rem;color:var(--muted);max-width:34em}
+.compass{width:100%;max-width:300px;justify-self:center}
+#needle{transition:transform 1.4s cubic-bezier(.3,1.4,.5,1);transform-origin:150px 150px;transform:rotate(25deg)}
+@media (prefers-reduced-motion:reduce){#needle{transition:none}}
+.btn{display:inline-block;border:0;background:var(--blue);color:#fff;font:inherit;font-weight:600;padding:14px 24px;border-radius:10px;cursor:pointer;text-decoration:none;min-height:48px}
+@media (prefers-color-scheme:dark){.btn{color:#0f1626}}
+.btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+section{padding:40px 0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+.lead{color:var(--muted);max-width:40em}
+/* quiz */
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{text-align:left;font:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:10px;padding:14px 16px;cursor:pointer;min-height:52px}
+.opt:hover{border-color:var(--blue);background:var(--blue-soft)}
+.res-row{display:grid;grid-template-columns:minmax(120px,200px) 1fr 48px;gap:12px;align-items:center;margin:10px 0;font-size:.95rem}
+.res-row div.t{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.res-row div.t i{display:block;height:100%;background:var(--muted)}
+.res-row.top div.t i{background:var(--blue)}
+.res-row.top span:first-child{font-weight:700}
+.top-card{border-left:6px solid var(--amber);padding:4px 0 4px 18px;margin:20px 0}
+.muted{color:var(--muted);font-size:.92rem}
+/* roadmap */
+.tabs{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
+.tab{font:inherit;color:var(--ink);background:transparent;border:2px solid var(--line);border-radius:999px;padding:10px 20px;cursor:pointer;min-height:46px}
+.tab[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+@media (prefers-color-scheme:dark){.tab[aria-selected=true]{color:#0f1626}}
+.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:3px solid var(--line)}
+.tl li{position:relative;padding:0 0 22px 20px}
+.tl li::before{content:"";position:absolute;left:-32px;top:6px;width:18px;height:18px;border-radius:50%;background:var(--paper);border:3px solid var(--blue)}
+.tl li.done::before{background:var(--mint);border-color:var(--mint)}
+.tl li.done h3{text-decoration:line-through;opacity:.6}
+.tl label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.tl input,.plan input{width:22px;height:22px;margin-top:3px;accent-color:var(--blue);flex:none}
+.when{font-weight:700;color:var(--blue)}
+.tl p{margin:.2em 0 0}
+.progress{font-weight:600;margin:6px 0 20px}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.9rem;color:var(--muted);font-weight:600}
+select{font:inherit;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;max-width:100%}
+.note{background:var(--blue-soft);border-radius:10px;padding:12px 16px;margin-top:20px;font-size:.93rem}
+/* helper */
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0}
+.form label{display:grid;gap:6px;font-weight:600;font-size:.95rem}
+.plan{list-style:none;padding:0;margin:18px 0 0}
+.plan li{border-top:1px solid var(--line);padding:14px 0}
+.plan label{display:flex;gap:12px;cursor:pointer}
+.tag{display:inline-block;font-size:.82rem;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--blue-soft);color:var(--blue);margin-left:6px}
+.tag.now{background:var(--amber);color:#12203a}
+footer{padding:30px 0 50px;color:var(--muted);font-size:.92rem;border-top:1px solid var(--line)}
+@media (max-width:700px){.hero .wrap{grid-template-columns:1fr}.compass{max-width:200px;order:-1}.res-row{grid-template-columns:1fr 1fr 44px}.res-row span:first-child{grid-column:1/-1}.res-row div.t{grid-column:1/3}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>AI-Navigator 2026</b><a href="#test">Тест</a><a href="#roadmap">Дорожная карта</a><a href="#helper">Помощник ML</a></div></nav>
+
+<header class="hero"><div class="wrap">
+<div>
+<h1>Найдите своё направление в IT</h1>
+<p>Пройдите тест за 3 минуты, узнайте, как поступить в колледж или вуз, и получите список школьных тем, которые стоит подтянуть для профессии ML-инженера.</p>
+<p><a class="btn" href="#test">Пройти тест</a> &nbsp; <a class="btn ghost" href="#roadmap">Дорожная карта</a></p>
+</div>
+<svg class="compass" viewBox="0 0 300 300" role="img" aria-label="Компас: стрелка укажет на ваше направление после теста">
+<circle cx="150" cy="150" r="140" fill="none" stroke="currentColor" stroke-width="3" opacity=".25"/>
+<circle cx="150" cy="150" r="112" fill="none" stroke="currentColor" stroke-width="1" opacity=".2"/>
+<g fill="currentColor" font-family="Georgia,serif" font-size="15" text-anchor="middle" opacity=".7"><text x="150" y="34">ML</text><text x="272" y="156">Код</text><text x="150" y="276">Защита</text><text x="28" y="156">Дизайн</text></g>
+<g id="needle"><polygon points="150,48 164,150 136,150" fill="#f2a900"/><polygon points="150,252 164,150 136,150" fill="currentColor" opacity=".35"/><circle cx="150" cy="150" r="9" fill="#2850e8"/></g>
+</svg>
+</div></header>
+
+<main>
+<section id="test"><div class="wrap">
+<h2>Тест: какое направление вам подходит</h2>
+<p class="lead">8 вопросов о том, что вам нравится. Правильных ответов нет — выбирайте то, что ближе. Ответы остаются на вашем устройстве.</p>
+<div class="panel" id="quiz" aria-live="polite"></div>
+</div></section>
+
+<section id="roadmap"><div class="wrap">
+<h2>Дорожная карта поступления</h2>
+<p class="lead">Отмечайте выполненные шаги — отметки сохранятся в этом браузере.</p>
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" data-p="college" aria-selected="true">После 9 класса: колледж</button>
+<button class="tab" role="tab" data-p="uni" aria-selected="false">После 11 класса: вуз</button>
+</div>
+<div class="progress" id="prog"></div>
+<ol class="tl" id="tl"></ol>
+
+<h3 style="margin-top:30px">Вузы с сильными IT-программами</h3>
+<label class="muted">Регион: <select id="reg"></select></label>
+<table><thead><tr><th>Вуз</th><th>Где смотреть</th><th>Сайт</th></tr></thead><tbody id="unis"></tbody></table>
+<div class="note">Список — отправная точка, он не полный. Добавьте вузы и колледжи своего региона в массив <code>UNIS</code> в конце файла. Проходные баллы, перечень экзаменов и сроки приёма всегда проверяйте на официальных сайтах организаций.</div>
+</div></section>
+
+<section id="helper"><div class="wrap">
+<h2>Помощник: школьная программа для ML-инженера</h2>
+<p class="lead">Укажите класс и текущий уровень — получите темы по приоритету. Они нужны, чтобы понимать, как устроены модели машинного обучения.</p>
+<div class="panel">
+<div class="form">
+<label>Класс<select id="g"><option value="8">8</option><option value="9">9</option><option value="10" selected>10</option><option value="11">11</option></select></label>
+<label>Python<select id="py"><option value="0">Не пробовал(а)</option><option value="1">Знаю основы</option><option value="2">Пишу проекты</option></select></label>
+<label>Математика<select id="mt"><option value="0">Даётся трудно</option><option value="1" selected>Уверенная четвёрка</option><option value="2">Сильный уровень</option></select></label>
+</div>
+<button class="btn" id="mk">Составить план</button>
+<ul class="plan" id="plan"></ul>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">AI-Navigator 2026 — профориентационный портал, созданный командой проекта на HTML, CSS и JS. Сайт работает без интернет-сервисов третьих сторон и не собирает персональные данные: результаты теста и отметки хранятся только в вашем браузере. Результат теста — ориентир, а не приговор: направление можно менять.</div></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem('ain26:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('ain26:'+k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- Тест ---------- */
+const DIRS={
+ml:{n:'ML и работа с данными',ang:0,d:'Вам интересно находить закономерности и учить компьютер принимать решения. Это путь к профессиям ML-инженера, аналитика данных и исследователя ИИ.',next:'Начните с Python и вероятности со статистикой, затем попробуйте простой проект на данных. Загляните в помощник ниже.'},
+dev:{n:'Разработка программ',ang:90,d:'Вам нравится создавать работающие вещи: сайты, приложения, игры. Подойдут профессии программиста, бэкенд- и мобильного разработчика.',next:'Выберите один язык (Python или JavaScript) и сделайте свой первый проект: бота, сайт или игру.'},
+sec:{n:'Информационная безопасность',ang:180,d:'Вы мыслите как исследователь систем: ищете слабые места и способы защиты. Это профессии специалиста по защите информации и пентестера.',next:'Попробуйте учебные CTF-задачи, изучите основы сетей и операционных систем.'},
+ux:{n:'Дизайн интерфейсов и фронтенд',ang:270,d:'Вам важно, как люди пользуются технологиями. Это профессии UX/UI-дизайнера и фронтенд-разработчика.',next:'Сделайте макет экрана любимого приложения и соберите его на HTML и CSS.'}};
+const Q=[
+['Что вам интереснее всего делать за компьютером?',['Учить программу находить закономерности в данных','ml'],['Писать программы, игры и приложения','dev'],['Разбираться, как защитить систему от взлома','sec'],['Создавать удобные и красивые интерфейсы','ux']],
+['Какие школьные занятия вам нравятся больше всего?',['Математика и статистика','ml'],['Информатика','dev'],['Логические головоломки и шахматы','sec'],['ИЗО, черчение и проекты','ux']],
+['Проект на выходные. Что выберете?',['Бот, который узнаёт котов на фото','ml'],['Своё приложение или сайт','dev'],['Учебная задача: найти уязвимость в тестовом сервисе','sec'],['Редизайн любимого приложения','ux']],
+['Как вы действуете, когда задача сложная?',['Ищу закономерность в числах','ml'],['Разбиваю на шаги и пишу алгоритм','dev'],['Думаю, как это можно обойти или сломать','sec'],['Рисую схему и смотрю глазами пользователя','ux']],
+['Что привлекает в будущей профессии?',['Исследования и эксперименты','ml'],['Создание продуктов с нуля','dev'],['Ответственность за безопасность людей','sec'],['Работа с потребностями людей','ux']],
+['Какой формат работы вам ближе?',['Разбираться в данных и проверять гипотезы','ml'],['Несколько часов спокойно писать код','dev'],['Быстро реагировать на нештатные ситуации','sec'],['Обсуждать идеи и делать прототипы','ux']],
+['Что вы думаете о математике?',['Люблю вероятности, графики и матрицы','ml'],['Это инструмент, мне важна логика','dev'],['Люблю шифры и логические задачи','sec'],['Не главное, мне важнее визуальная часть','ux']],
+['Какое видео вы досмотрите до конца?',['Как работает нейросеть','ml'],['Как создавали игру или приложение','dev'],['Как взломали и защитили систему','sec'],['Как устроен дизайн популярного сервиса','ux']]];
+let qi=0,sc;
+function startQuiz(){qi=0;sc={ml:0,dev:0,sec:0,ux:0};showQ()}
+function showQ(){
+ const q=Q[qi],box=$('#quiz');
+ box.innerHTML='<div class="bar"><i style="width:'+(qi/Q.length*100)+'%"></i></div><p class="muted">Вопрос '+(qi+1)+' из '+Q.length+'</p><h3>'+q[0]+'</h3><div class="opts"></div>';
+ q.slice(1).forEach(a=>{const b=document.createElement('button');b.className='opt';b.textContent=a[0];b.onclick=()=>{sc[a[1]]++;qi++;qi<Q.length?showQ():showRes()};box.lastChild.appendChild(b)});
+}
+function showRes(){
+ const ord=Object.keys(sc).sort((a,b)=>sc[b]-sc[a]),top=ord[0],box=$('#quiz');
+ store.set('quiz',sc);
+ let h='<div class="bar"><i style="width:100%"></i></div><h3>Ваш результат</h3>';
+ ord.forEach((k,i)=>{const p=Math.round(sc[k]/Q.length*100);h+='<div class="res-row'+(i?'':' top')+'"><span>'+DIRS[k].n+'</span><div class="t"><i style="width:'+p+'%"></i></div><span>'+p+'%</span></div>'});
+ h+='<div class="top-card"><h3>'+DIRS[top].n+'</h3><p>'+DIRS[top].d+'</p><p><b>Первый шаг.</b> '+DIRS[top].next+'</p></div>';
+ if(sc[ord[1]]===sc[top])h+='<p class="muted">Два направления набрали поровну — попробуйте оба в небольших проектах.</p>';
+ h+='<p><button class="btn" id="again">Пройти заново</button> &nbsp; <a class="btn ghost" href="#roadmap">К дорожной карте</a></p>';
+ box.innerHTML=h;$('#again').onclick=startQuiz;
+ $('#needle').style.transform='rotate('+DIRS[top].ang+'deg)';
+}
+startQuiz();
+
+/* ---------- Дорожная карта ---------- */
+const STEPS={
+college:[
+['8 класс','Определите направление','Пройдите тест выше и попробуйте написать первую программу на Python или собрать простую страницу на HTML.'],
+['Сентябрь–ноябрь, 9 класс','Выберите 3–5 колледжей','Сходите на дни открытых дверей. Присмотритесь к специальностям: 09.02.07 «Информационные системы и программирование», 09.02.06 «Сетевое и системное администрирование», 10.02.05 «Обеспечение информационной безопасности автоматизированных систем».'],
+['Зима–весна, 9 класс','Узнайте правила приёма','На сайте колледжа проверьте, по чему идёт зачисление (чаще по среднему баллу аттестата, иногда есть вступительные испытания), и подтяните математику и информатику.'],
+['Май–июнь','Сдайте ОГЭ и соберите документы','Подготовьте аттестат, паспорт, фото и медицинскую справку, если она нужна. Спросите в колледже полный список.'],
+['Лето','Подайте документы','Лично, по почте или онлайн, если колледж это поддерживает. Сроки приёма указаны на сайте колледжа. Подайте в несколько колледжей сразу.'],
+['Август','Подтвердите место','Проверьте списки поступающих и принесите оригинал аттестата, если он нужен для зачисления.']],
+uni:[
+['10 класс','Выберите профильные предметы','Для IT чаще всего нужны математика (профильная), информатика и русский язык. Проверьте перечень на сайтах интересных вам вузов.'],
+['10–11 класс','Участвуйте в олимпиадах','Всероссийская олимпиада школьников, олимпиада НТИ, «Высшая проба» и олимпиады самих вузов. Победы и призовые места дают преимущества при поступлении.'],
+['Сентябрь–ноябрь, 11 класс','Составьте список из 5–7 вузов','Включите амбициозные, реалистичные и запасные варианты. Сравните программы, общежитие и проходные баллы прошлых лет.'],
+['До 1 февраля','Подайте заявление на ЕГЭ','Выберите предметы по требованиям выбранных вузов. Сроки уточните у школы и на сайте ЕГЭ.'],
+['Май–июнь','Сдайте ЕГЭ','Решайте варианты прошлых лет и разберите типичные ошибки по информатике и математике.'],
+['С 20 июня','Подайте документы в вузы','Подавайте лично или онлайн, например через Госуслуги. Крайние сроки и этапы зачисления смотрите на сайте каждого вуза.'],
+['Конец июля–август','Подайте согласие на зачисление','Следите за списками поступающих и сроками подачи согласия в выбранном вузе.']]};
+let phase='college';
+function drawRoad(){
+ const done=store.get('road',{}),tl=$('#tl');tl.innerHTML='';
+ let n=0;
+ STEPS[phase].forEach((s,i)=>{const id=phase+i,ok=!!done[id];n+=ok;
+  const li=document.createElement('li');li.className=ok?'done':'';
+  li.innerHTML='<label><input type="checkbox" '+(ok?'checked':'')+'><span><span class="when">'+s[0]+'</span><h3>'+s[1]+'</h3><p>'+s[2]+'</p></span></label>';
+  li.querySelector('input').onchange=e=>{done[id]=e.target.checked;store.set('road',done);drawRoad()};
+  tl.appendChild(li)});
+ $('#prog').textContent='Выполнено шагов: '+n+' из '+STEPS[phase].length;
+}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{phase=t.dataset.p;document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));drawRoad()});
+drawRoad();
+
+/* Добавляйте свои вузы и колледжи сюда: [название, регион, где смотреть, сайт] */
+const UNIS=[
+['НИУ ВШЭ','Москва','Факультет компьютерных наук','hse.ru'],
+['МГУ имени Ломоносова','Москва','Факультет ВМК','msu.ru'],
+['МГТУ имени Баумана','Москва','Факультет «Информатика и системы управления»','bmstu.ru'],
+['МФТИ','Московская область','Физтех-школа прикладной математики и информатики','mipt.ru'],
+['Университет ИТМО','Санкт-Петербург','Факультет информационных технологий и программирования','itmo.ru'],
+['СПбГУ','Санкт-Петербург','Математико-механический факультет','spbu.ru'],
+['Университет Иннополис','Республика Татарстан','IT-направления','innopolis.university'],
+['Новосибирский государственный университет','Новосибирская область','Факультет информационных технологий','nsu.ru'],
+['УрФУ','Свердловская область','Институт радиоэлектроники и информационных технологий','urfu.ru']];
+const rs=['Все регионы',...new Set(UNIS.map(u=>u[1]))];
+$('#reg').innerHTML=rs.map(r=>'<option>'+r+'</option>').join('');
+function drawUnis(){const r=$('#reg').value;
+ $('#unis').innerHTML=UNIS.filter(u=>r===rs[0]||u[1]===r).map(u=>'<tr><td><b>'+u[0]+'</b><br><span class="muted">'+u[1]+'</span></td><td>'+u[2]+'</td><td><a href="https://'+u[3]+'" target="_blank" rel="noopener">'+u[3]+'</a></td></tr>').join('')}
+$('#reg').onchange=drawUnis;drawUnis();
+
+/* ---------- Помощник ---------- */
+const T=[
+// [название, зачем, мин. класс, макс. класс, условие]
+['Функции и графики','Модель машинного обучения по сути — функция. График помогает увидеть, что она делает.',8,10,()=>true],
+['Вероятность и статистика','Основа ML: среднее, разброс, вероятность события. Без неё не прочитать результаты модели.',8,11,()=>true],
+['Векторы и координаты','Данные в ML — это векторы. Геометрия 9–10 классов даёт для них базу.',9,11,()=>true],
+['Квадратные уравнения и степени','Без уверенной алгебры дальше будет трудно, поэтому сначала закройте пробелы.',8,9,(p,m)=>m===0],
+['Производная (начала анализа)','Обучение нейросети — это поиск минимума функции через производную.',10,11,(p,m)=>m>=1],
+['Матрицы и линейная алгебра','Изучайте самостоятельно по школьному курсу и открытым лекциям. Это язык нейросетей.',11,11,(p,m)=>m>=1],
+['Python: переменные, условия, циклы, функции','Главный язык ML. Это первый шаг, пока вы не пишете программы свободно.',8,11,(p)=>p===0],
+['Python: списки, словари, файлы','Так вы будете хранить и читать данные для моделей.',8,11,(p)=>p<=1],
+['Алгоритмы: сортировка, поиск, сложность','Понимание скорости и памяти нужно для работы с большими данными.',9,11,()=>true],
+['Библиотеки NumPy, pandas, matplotlib','Стандартный набор для работы с таблицами и графиками данных.',9,11,(p)=>p>=1],
+['Первая модель на scikit-learn','Обучите классификатор на открытом наборе данных и объясните, почему он ошибается.',10,11,(p)=>p>=1],
+['Английский язык: чтение документации','Вся литература и библиотеки по ML на английском. Начните читать документацию.',8,11,()=>true],
+['Олимпиады по информатике и НТИ','Они развивают алгоритмическое мышление и дают баллы при поступлении.',9,11,()=>true]];
+function mkPlan(){
+ const g=+$('#g').value,p=+$('#py').value,m=+$('#mt').value,done=store.get('plan',{});
+ const list=T.filter(t=>t[4](p,m)&&g<=t[3]).map(t=>({t,now:g>=t[2]}));
+ list.sort((a,b)=>b.now-a.now);
+ $('#plan').innerHTML=list.map((o,i)=>{const id='t'+T.indexOf(o.t);
+  return '<li><label><input type="checkbox" data-id="'+id+'" '+(done[id]?'checked':'')+'><span><b>'+o.t[0]+'</b><span class="tag'+(o.now?' now':'')+'">'+(o.now?'сейчас':'позже')+'</span><br><span class="muted">'+o.t[1]+'</span></span></label></li>'}).join('');
+ document.querySelectorAll('#plan input').forEach(c=>c.onchange=e=>{done[c.dataset.id]=c.checked;store.set('plan',done)});
+}
+$('#mk').onclick=mkPlan;mkPlan();
+</script>
+</body>
+</html>
